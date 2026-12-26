@@ -583,7 +583,7 @@
     padding-bottom: env(safe-area-inset-bottom, 0px);
     background: rgba(255,255,255,.96); backdrop-filter: blur(8px);
     border-top: 1px solid var(--line-strong);
-    display: grid; grid-template-columns: repeat(6, 1fr);      /* v59: 6탭(달력·내역·예산·연체·차계부·연말정산) */
+    display: grid; grid-template-columns: repeat(5, 1fr);      /* 연체 탭 제거: 5탭(달력·내역·예산·차계부·연말정산) */
   }
   .tab-item {
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
@@ -1049,15 +1049,6 @@
      하나의 둥근 흰색 카드(.arr-month-card, radius 16px·padding 2px 14px·그림자 0 1px 2px .03)로 묶고
      카드 사이는 gap 8px로 배경색이 비친다. 카드 안 같은 달 행 사이는 1px 얇은 선, 마지막 행은 border-bottom 없음.
      월 헤더·월 소계 줄은 넣지 않는다. (v61의 월 경계 굵은 border-top .arr-row.msep 는 제거) */
-  body.tab-arrears { padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px)); }
-  #view-arrears {
-    display: flex; flex-direction: column;
-    height: calc(100vh - var(--topbar-h, 46px) - var(--nav-h) - env(safe-area-inset-bottom, 0px));
-    height: calc(100dvh - var(--topbar-h, 46px) - var(--nav-h) - env(safe-area-inset-bottom, 0px));
-    min-height: 0;
-  }
-  #view-arrears > .arr-top { flex: 0 0 auto; }
-  #view-arrears > .arr-list { flex: 1 1 auto; min-height: 0; margin-bottom: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
   .arr-hero { padding: 10px 14px 9px; margin-bottom: 8px; }
   .arr-hero-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
   .arr-hero-k { font-size: 12px; font-weight: 700; color: var(--sub); }
@@ -1299,7 +1290,6 @@
   <main id="view-cal" class="view"></main>
   <main id="view-list" class="view hide"></main>
   <main id="view-budget" class="view hide"></main>
-  <main id="view-arrears" class="view hide"></main>
   <main id="view-car" class="view hide"></main>
   <main id="view-tax" class="view hide"></main>
 </div>
@@ -1316,10 +1306,6 @@
   <button type="button" class="tab-item" data-tab="budget">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V10"/><path d="M9 20V4"/><path d="M15 20v-7"/><path d="M21 20V7"/></svg>
     <span>예산</span>
-  </button>
-  <button type="button" class="tab-item" data-tab="arrears">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="7.5" x2="12" y2="13"/><circle cx="12" cy="16.4" r="1.1" fill="currentColor" stroke="none"/></svg>
-    <span>연체</span>
   </button>
   <button type="button" class="tab-item" data-tab="car">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 16.4l1.5-4.6A1.9 1.9 0 0 1 8.5 10.5h7a1.9 1.9 0 0 1 1.8 1.3l1.5 4.6"/><path d="M4 16.4h16v2.4a.7.7 0 0 1-.7.7h-1.6a.7.7 0 0 1-.7-.7v-.8H7v.8a.7.7 0 0 1-.7.7H4.7a.7.7 0 0 1-.7-.7z"/><circle cx="7.6" cy="14.9" r=".95" fill="currentColor" stroke="none"/><circle cx="16.4" cy="14.9" r=".95" fill="currentColor" stroke="none"/></svg>
@@ -1680,7 +1666,7 @@ window.__GAGEBU_SEED__ = {"tx":[],"budget":[],"fixed":[],"plan":[],"lists":{"gub
 </script>
 <script>
 /* ===== 가계부 토스UI 템플릿 — 달력형 가계부 (빈 템플릿 · 데이터는 구글 시트와 폰 저장소에서 읽음) =====
-   탭: 달력 · 내역 · 예산 · 연체 · 차계부 · 연말정산 + 설정.
+   탭: 달력 · 내역 · 예산 · 차계부 · 연말정산 + 설정. (연체 탭은 제거됨)
    ★ 개인 설정은 파일 맨 아래 PIN 잠금 스크립트의 CFG.PIN · CFG.WEBAPP_URL 에서 바꿉니다. */
 window.__bootGagebuApp = function () {
 (function () {
@@ -1688,7 +1674,7 @@ window.__bootGagebuApp = function () {
 
 var STORE = 'gagebu_toss_v33';
 var WEBAPP_DEFAULT = window.__GAGEBU_WEBAPP_URL || '';
-var VERSION = 'v62 · 2026-12-26';
+var VERSION = 'v63 · 2026-12-26';
 /* v22: 연말정산 기본 귀속 연도 — 시트 가계부_연말정산의 기존 행(접두사 없는 키)은 2026년 값입니다. */
 var TAX_BASE_YEAR = 2026;
 
@@ -5591,6 +5577,7 @@ function carSplitApply() {
 function render() {
   if (!state.month) state.month = todayStr().substring(0, 7);
   if (!state.sel) state.sel = todayStr();
+  if (state.tab === 'arrears') state.tab = 'cal';   /* 연체 탭 제거: 예전 값이 남아 있으면 달력 탭으로 */
   var lab = $('month-label');
   var nav = $('month-nav');
   if (state.tab === 'tax') {
@@ -5601,12 +5588,6 @@ function render() {
     $('btn-next').classList.remove('hide');
     $('btn-prev').setAttribute('aria-label', '이전 해 (' + (taxYear() - 1) + '년)');
     $('btn-next').setAttribute('aria-label', '다음 해 (' + (taxYear() + 1) + '년)');
-  } else if (state.tab === 'arrears') {
-    /* v59: 연체 메모 탭 — 상단 바에는 제목만, ‹ › 숨김 */
-    lab.innerHTML = '연체 메모';
-    lab.removeAttribute('title');
-    $('btn-prev').classList.add('hide');
-    $('btn-next').classList.add('hide');
   } else {
     lab.innerHTML = monthLabel(state.month);
     lab.removeAttribute('title');
@@ -5616,8 +5597,8 @@ function render() {
     $('btn-prev').setAttribute('aria-label', '이전 달');
     $('btn-next').setAttribute('aria-label', '다음 달');
   }
-  var view = state.tab === 'cal' ? 'view-cal' : (state.tab === 'list' ? 'view-list' : (state.tab === 'budget' ? 'view-budget' : (state.tab === 'arrears' ? 'view-arrears' : (state.tab === 'car' ? 'view-car' : 'view-tax'))));
-  ['view-cal', 'view-list', 'view-budget', 'view-arrears', 'view-car', 'view-tax'].forEach(function (id) {
+  var view = state.tab === 'cal' ? 'view-cal' : (state.tab === 'list' ? 'view-list' : (state.tab === 'budget' ? 'view-budget' : (state.tab === 'car' ? 'view-car' : 'view-tax')));
+  ['view-cal', 'view-list', 'view-budget', 'view-car', 'view-tax'].forEach(function (id) {
     var el = $(id);
     if (!el) return;
     if (id === view) el.classList.remove('hide'); else el.classList.add('hide');
@@ -5632,13 +5613,10 @@ function render() {
     var tvw = state.taxView || '합산';
     if (['합산', '구성원A', '구성원B'].indexOf(tvw) < 0) tvw = '합산';
     if (state.tab === 'tax' && tvw === '합산') document.body.classList.add('tab-tax'); else document.body.classList.remove('tab-tax');
-    /* v60: 연체 메모 탭도 화면 세로를 꽉 채워 목록 카드 안에서만 스크롤되게 */
-    if (state.tab === 'arrears') document.body.classList.add('tab-arrears'); else document.body.classList.remove('tab-arrears');
   }
   if (state.tab === 'cal') target.innerHTML = renderCal();
   else if (state.tab === 'list') target.innerHTML = renderList();
   else if (state.tab === 'budget') target.innerHTML = renderBudget();
-  else if (state.tab === 'arrears') target.innerHTML = renderArrears();
   else if (state.tab === 'car') target.innerHTML = renderCar();
   else target.innerHTML = renderTax();
   taxSavePaint();
@@ -6888,12 +6866,12 @@ document.addEventListener('change', function (ev) {
 /* 탭 이동 — 하단 탭 버튼 클릭과 v34 한 손가락 좌우 스와이프가 함께 씁니다 */
 function switchTab(key) {
   if (!key) return;
+  if (key === 'arrears') key = 'cal';              /* 연체 탭 제거: 남아 있는 호출은 달력 탭으로 보낸다 */
   /* v53: 탭에 들어올 때마다 그 탭의 첫 화면을 고정한다 —
      내역(필터 칩 전체) · 예산통계(서브탭 예산통계) · 연말정산(서브탭 합산 · 오늘 기준 연도).
      탭 안에서 칩·서브탭·연도를 바꾸는 건 그대로 되고, 다른 탭에 갔다 다시 들어오면 이 기본값으로 돌아온다. */
   if (key === 'list') filters.g = '전체';
   else if (key === 'budget') subTab = 'stats';
-  else if (key === 'arrears') { arrFilter = '전체'; arrYear = '전체'; }
   else if (key === 'tax') {
     state.taxView = '합산';
     if (taxYear() !== curTaxYear()) taxYearUse(curTaxYear());
@@ -6905,7 +6883,6 @@ function switchTab(key) {
 /* 상단 ‹ › 클릭과 v34 두 손가락 위/아래 스와이프가 함께 쓰는 전환 — 일반 탭은 월, 연말정산 탭은 연도 */
 function monthShift(dir) {
   if (state.tab === 'tax') { taxYearShift(dir); return; }
-  if (state.tab === 'arrears') return;                    /* v59: 연체 탭은 월 이동 없음 */
   state.month = addMonth(state.month, dir);
   state.sel = state.month + '-01';
   render();
@@ -6935,7 +6912,7 @@ $('btn-next').addEventListener('click', function () { monthShift(1); });
      - 두 손가락 중 하나가 먼저 떨어져도(touchend 의 touches.length < 2) 그 자리에서 즉시 판정해 월/연도를 바꿉니다
      - 두 손가락 제스처 뒤에 남은 한 손가락은 잠가(kind='blocked') 탭 스와이프가 오발동하지 않게 합니다
    · Safari 계열의 gesturestart·gesturechange(제스처 확대)도 preventDefault 로 막습니다 */
-var TAB_ORDER = ['cal', 'list', 'budget', 'arrears', 'car', 'tax'];
+var TAB_ORDER = ['cal', 'list', 'budget', 'car', 'tax'];
 var SW_TAB = { x: 50, ratio: 1.4 };     /* v36: 한 손가락 좌우 스와이프 문턱 (v35 60 · 1.6) */
 var SW_MONTH = { y: 40, ratio: 1.1 };   /* v36: 두 손가락 위/아래 스와이프 문턱 (v35 55 · 1.3) */
 var swipe = {

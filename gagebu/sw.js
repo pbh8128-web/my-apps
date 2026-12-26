@@ -4,7 +4,7 @@
    · 아이콘·manifest 같은 정적 파일만 캐시 우선(뒤에서 조용히 갱신)
    · 다른 출처(Apps Script JSONP 등)는 건드리지 않습니다.
    · 캐시 이름에 이 앱만의 접두사(gagebu-)를 써서, 다른 앱의 캐시를 지우지 않습니다. */
-var VERSION = 'template-v1';
+var VERSION = 'template-v2';
 var PREFIX = 'gagebu-';
 var CACHE = PREFIX + VERSION;
 var LEGACY = [];
