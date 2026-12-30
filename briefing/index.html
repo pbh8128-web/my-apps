@@ -376,6 +376,49 @@
   .brow.warn .bar > i { background: var(--orange); }
   .brow.ok .bar > i { background: #7aa7f7; }
   .b-out { font-size: 11px; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+  /* ---------- v26 · 실시간 가계부 탭 (가계부 앱 read API) ---------- */
+  .lg-sum { padding-bottom: 13px; }
+  .lg-sum-h { display: flex; align-items: flex-start; gap: 8px; }
+  .lg-k { font-size: 11.5px; font-weight: 800; color: var(--sub); }
+  .lg-total { font-size: 26px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.25; margin-top: 2px; }
+  .lg-total small { font-size: 15px; font-weight: 800; margin-left: 2px; }
+  .lg-sub { font-size: 11.5px; color: var(--muted); font-weight: 600; margin-top: 3px; }
+  .lg-open { flex: 0 0 auto; font-size: 11.5px; font-weight: 800; padding: 7px 10px; border-radius: 11px; background: var(--orange-bg); color: var(--orange-d); white-space: nowrap; }
+  .lg-open:active { opacity: 0.7; }
+  .lg-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
+  .lg-grid > div { flex: 1 1 0; min-width: 86px; background: #f7f8fa; border-radius: 12px; padding: 8px 10px; }
+  .lg-grid span { display: block; font-size: 10.5px; font-weight: 700; color: var(--muted); }
+  .lg-grid b { display: block; font-size: 13px; font-weight: 800; margin-top: 2px; white-space: nowrap; }
+  .lg-grid b.lg-in { color: var(--blue); }
+  .lg-methods { margin-top: 11px; }
+  .lg-sec-t { font-size: 11px; font-weight: 800; color: var(--sub); margin-bottom: 5px; }
+  .lg-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .lg-chips .chip { font-size: 11px; padding: 4px 8px; }
+  .lg-chips .chip b { font-weight: 800; margin-left: 2px; }
+  .lg-list { margin-top: 2px; }
+  .lg-tx { display: flex; align-items: center; gap: 9px; padding: 9px 0; border-top: 1px solid var(--line); }
+  .lg-tx:first-child { border-top: none; padding-top: 2px; }
+  .lg-tx-d { flex: 0 0 44px; font-size: 11.5px; font-weight: 800; color: #4e5968; line-height: 1.35; }
+  .lg-tx-d small { display: block; font-size: 10px; font-weight: 600; color: var(--muted); }
+  .lg-tx-u { font-size: 13px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lg-tx-meta { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin-top: 2px; font-size: 10.5px; color: var(--muted); font-weight: 600; }
+  .lg-tx-meta .chip { font-size: 9.8px; padding: 1px 5px; border-radius: 6px; }
+  .lg-tx-a { flex: 0 0 auto; font-size: 13px; font-weight: 800; text-align: right; white-space: nowrap; }
+  .lg-tx-a.out { color: var(--red); }
+  .lg-tx-a.in { color: var(--blue); }
+  .lg-tx-a.zero { color: var(--sub); }
+  .lg-more { display: block; margin-top: 10px; text-align: center; font-size: 12px; font-weight: 800; color: var(--orange-d); background: var(--orange-bg); border-radius: 12px; padding: 9px 10px; }
+  .lg-fx-total { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; background: #f7f8fa; border-radius: 12px; padding: 9px 11px; }
+  .lg-fx-total span { font-size: 11.5px; font-weight: 700; color: var(--sub); }
+  .lg-fx-total b { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
+  .lg-fx { display: flex; align-items: center; gap: 9px; padding: 8px 0; border-top: 1px solid var(--line); }
+  .lg-fx-total + .lg-fx { border-top: none; }
+  .lg-fx-day { flex: 0 0 auto; min-width: 38px; text-align: center; font-size: 10.5px; font-weight: 800; color: #4e5968; background: #f2f4f6; border-radius: 8px; padding: 3px 5px; }
+  .lg-fx-name { font-size: 13px; font-weight: 800; letter-spacing: -0.01em; display: flex; align-items: center; gap: 5px; }
+  .lg-fx-ok { font-size: 9.5px; font-weight: 800; color: #00925a; background: var(--green-bg); border-radius: 6px; padding: 1px 5px; }
+  .lg-fx-meta { font-size: 10.5px; color: var(--muted); font-weight: 600; margin-top: 1px; }
+  .lg-fx-amt { flex: 0 0 auto; font-size: 13px; font-weight: 800; white-space: nowrap; }
+  .lg-note { font-size: 10.8px; color: var(--muted); font-weight: 600; margin-top: 8px; line-height: 1.5; }
 
   /* ---------- v4 탭 바 ---------- */
   .tabs-wrap { margin: 7px -12px 0; padding: 0 12px 7px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
@@ -509,7 +552,7 @@
 <header class="topbar">
   <div class="tb-inner">
     <div class="tb-row1">
-      <div class="brand">☀️ 아침 브리핑 <span class="ver" id="verBadge">v25 · 2026-12-23</span></div>
+      <div class="brand">☀️ 아침 브리핑 <span class="ver" id="verBadge">v26 · 2026-12-30</span></div>
       <span class="spacer"></span>
       <button class="icon-btn" id="btnRefresh" aria-label="새로고침" title="새로고침">↻</button>
     </div>
@@ -550,12 +593,14 @@
 
   /* ===== Apps Script 웹앱 주소 =====
      ★ 친구가 바꿀 곳: 배포한 웹앱 URL (.../exec 로 끝남). 아직 없으면 그대로 두세요.
-     읽기 전용 — app=briefing&action=get 만 호출합니다. */
+     읽기 전용 — app=briefing&action=get 과 v26 가계부 탭의 app=gagebu&action=read 만 호출합니다. */
   var WEBAPP_URL = "https://script.google.com/macros/s/AKfycbynTElIBVDgedTIuHMGOEyPzjHFz_ceSQfBJ6madENPB4Q7Q2dYCSVmXQwXPeRAVQFTeQ/exec";
 
   var CACHE_KEY = 'briefing_cache_v1';
   var CHECK_PREFIX = 'briefing_check_v1_';
-  var state = { dates: [], items: [], idx: -1, selected: '', today: '', serverToday: '', fromCache: false, userPickedDate: false, liveEv: null, liveDate: '', market1d: null, carEff: null, tab: 'overview' };
+  var LEDGER_CACHE_KEY = 'briefing_ledger_cache_v1';
+  var GAGEBU_URL = 'https://pbh8128-web.github.io/my-apps/gagebu/index.html';
+  var state = { dates: [], items: [], idx: -1, selected: '', today: '', serverToday: '', fromCache: false, userPickedDate: false, liveEv: null, liveDate: '', market1d: null, carEff: null, tab: 'overview', ledger: null, ledgerAt: '', ledgerFromCache: false, ledgerLoading: false, ledgerError: '', ledgerReqAt: 0 };
   var cbSeq = 0;
 
   var TABS = [
@@ -615,11 +660,11 @@
   }
 
   /* ---------- JSONP (읽기 전용 GET) ---------- */
-  function jsonp(params, timeoutMs) {
+  function jsonp(params, timeoutMs, app) {
     return new Promise(function (resolve, reject) {
       if (!WEBAPP_URL || WEBAPP_URL.indexOf('YOUR_APPS_SCRIPT') === 0) { reject(new Error('no_url')); return; }
       var name = '__br_cb_' + (++cbSeq) + '_' + Date.now().toString(36);
-      var q = ['app=briefing'];
+      var q = ['app=' + encodeURIComponent(app || 'briefing')];
       Object.keys(params).forEach(function (k) {
         q.push(encodeURIComponent(k) + '=' + encodeURIComponent(params[k]));
       });
@@ -646,6 +691,68 @@
       s.src = url;
       document.head.appendChild(s);
     });
+  }
+
+  /* ---------- v26 · 가계부 탭 실시간 데이터 (gagebu read API · 읽기 전용) ---------- */
+  function kstDateStr() {
+    var now = new Date();
+    var k = new Date(now.getTime() + (now.getTimezoneOffset() + 540) * 60000);
+    return k.getFullYear() + '-' + pad2(k.getMonth() + 1) + '-' + pad2(k.getDate());
+  }
+  function lgNum(v) {
+    var n = Number(String(v === null || v === undefined ? '' : v).replace(/[^0-9.\-]/g, ''));
+    return isNaN(n) ? 0 : n;
+  }
+  function ledgerYm() {
+    var m = String(state.ledgerAt || '').match(/^(\d{4})-(\d{2})/);
+    if (m) return m[1] + '-' + m[2];
+    return kstDateStr().slice(0, 7);
+  }
+  function ledgerMeta(d) {
+    if (!d || typeof d !== 'object') return null;
+    if (!Array.isArray(d.tx) && !Array.isArray(d.fixed)) return null;
+    return {
+      tx: Array.isArray(d.tx) ? d.tx : [],
+      fixed: Array.isArray(d.fixed) ? d.fixed : [],
+      budget: Array.isArray(d.budget) ? d.budget : [],
+      lists: (d.lists && typeof d.lists === 'object') ? d.lists : {}
+    };
+  }
+  function applyLedger(d, fromCache, at) {
+    var lg = ledgerMeta(d);
+    if (!lg) return false;
+    state.ledger = lg;
+    state.ledgerFromCache = !!fromCache;
+    if (at) state.ledgerAt = String(at);
+    state.ledgerError = '';
+    return true;
+  }
+  function loadLedger(manual) {
+    if (state.ledgerLoading) return;
+    state.ledgerLoading = true;
+    state.ledgerReqAt = Date.now();
+    if (state.tab === 'ledger') render();
+    jsonp({ action: 'read' }, 20000, 'gagebu').then(function (r) {
+      state.ledgerLoading = false;
+      if (!applyLedger(r, false, (r && r.at) || '')) throw new Error('bad_data');
+      try {
+        localStorage.setItem(LEDGER_CACHE_KEY, JSON.stringify({
+          t: Date.now(), at: state.ledgerAt,
+          data: { tx: state.ledger.tx, fixed: state.ledger.fixed, budget: state.ledger.budget, lists: state.ledger.lists }
+        }));
+      } catch (e) {}
+      if (state.tab === 'ledger') render();
+      if (manual && state.tab === 'ledger') toast('가계부를 불러왔어요');
+    }).catch(function (err) {
+      state.ledgerLoading = false;
+      state.ledgerError = (err && err.message) ? err.message : 'network';
+      if (state.tab === 'ledger') render();
+      if (manual && state.tab === 'ledger') toast('가계부를 불러오지 못했어요');
+    });
+  }
+  function ensureLedgerFresh() {
+    if (state.ledgerLoading) return;
+    if (Date.now() - (state.ledgerReqAt || 0) > 30000) loadLedger(false);
   }
 
   function pickDefaultDate() {
@@ -732,6 +839,8 @@
       $btnRefresh.classList.remove('spin');
       if (state.items.length) {
         toast('연결이 느려요 · 저장된 브리핑을 보여드려요');
+      } else if (state.tab === 'ledger' && state.ledger) {
+        render();
       } else {
         renderError(err);
       }
@@ -754,8 +863,8 @@
   }
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState !== 'visible') return;
-    if (Date.now() - lastLiveAt < 60 * 1000) return;
-    refreshLiveEv();
+    if (Date.now() - lastLiveAt >= 60 * 1000) refreshLiveEv();
+    if (state.tab === 'ledger' && Date.now() - (state.ledgerReqAt || 0) >= 60 * 1000) loadLedger(false);
   });
 
   function renderError(err) {
@@ -789,7 +898,7 @@
     var hhmm = gm ? ((gm[1].length < 2 ? '0' + gm[1] : gm[1]) + ':' + gm[2]) : '06:00';
     $syncInfo.textContent = (state.fromCache ? '저장본 · ' : '') + hhmm + ' 기준';
     var latest = state.dates[state.dates.length - 1] || '2026-12-22';
-    $verBadge.textContent = 'v25 · ' + latest;
+    $verBadge.textContent = 'v26 · ' + latest;
   }
 
   /* ================= 렌더 (v6 · 7탭) ================= */
@@ -841,6 +950,7 @@
     state.tab = id;
     if (!fromHistory) recordTabHistory(id);
     render();
+    if (id === 'ledger') ensureLedgerFresh();
     scrollTopSmooth();
     scrollTabIntoView(id);
   }
@@ -871,25 +981,29 @@
     updateTabBar();
     closeGyModal(); closeGyLightbox();
     var item = currentItem();
-    if (!item) {
+    if (!item && state.tab !== 'ledger') {
       $app.innerHTML = '<div class="card state"><div class="big">☀️</div>이 날짜에는 저장된 브리핑이 없어요.<br><span class="small muted">날짜를 옮겨 보거나 오늘 버튼을 눌러 주세요.</span></div>';
       $footer.innerHTML = '';
       return;
     }
-    var d = item.data || {};
-    var ctx = buildCtx(item, d);
+    var d = (item && item.data) || {};
+    var ctx = item ? buildCtx(item, d) : {
+      item: null, date: state.today || kstDateStr(), d: d, isLatest: true, evRaw: null, ev: null,
+      fromCache: state.fromCache, cls: classifyData(d), checks: classifyChecks(d.checklist)
+    };
     var t = TAB_BY_ID[state.tab] || TAB_BY_ID.overview;
     var html = '';
     if (state.fromCache) html += '<div class="cache-banner">오프라인 저장본을 보여드려요 · 연결되면 ↻ 새로고침</div>';
     /* v16 · 탭 버튼 바로 아래 중복 섹션 제목줄(.tab-head: ‘☀️ 날씨 · 오늘·내일·모레’ 등)은 7개 탭 모두 삭제 */
     html += '<div class="tab-view" data-tab-view="' + esc(t.id) + '">' + renderTab(ctx) + '</div>';
     $app.innerHTML = html;
-    bindHero(item.date);
+    bindHero(ctx.date);
     var gotos = $app.querySelectorAll('[data-goto]');
     for (var gi = 0; gi < gotos.length; gi++) {
       gotos[gi].addEventListener('click', function () { selectTab(this.getAttribute('data-goto')); });
     }
-    $footer.innerHTML = '☀️ 아침 브리핑 · 매일 06:00<br>데이터: 내 구글 시트 ‘아침_브리핑’ · 브리핑 기준 ' + esc(d.generatedAt || item.updatedAt || '') + '<br>v25 · 2026-12-23';
+    var footRef = d.generatedAt || (item && item.updatedAt) || (state.ledgerAt ? ('가계부 ' + state.ledgerAt) : '');
+    $footer.innerHTML = '☀️ 아침 브리핑 · 매일 06:00<br>데이터: 내 구글 시트 ‘아침_브리핑’ · 브리핑 기준 ' + esc(footRef) + '<br>v26 · 2026-12-30';
   }
 
   /* 1. 히어로 체크리스트 */
@@ -2213,15 +2327,186 @@
     return h;
   }
 
-  /* ---------- 탭 6. 가계부 ---------- */
-  function renderLedgerTab(ctx) {
-    var d = ctx.d, cls = ctx.cls;
-    if (!d.budget && !cls.ledgerSched.length && !cls.ledgerNotif.length && !ctx.checks.ledger.length) return tabEmpty('💳');
+  /* ---------- 탭 6. 가계부 (v26 · 가계부 앱 실시간 연동 + 기존 브리핑 요소 유지) ---------- */
+  function lgCatText(t) {
+    var c1 = String((t && t.c1) || '').trim(), c2 = String((t && t.c2) || '').trim();
+    if (!c1 || c1 === '미분류') return c2 || '미분류';
+    return c2 ? (c1 + ' › ' + c2) : c1;
+  }
+  function lgCatCls(t) {
+    var c1 = String((t && t.c1) || '').trim();
+    if (c1 === '고정지출') return 'c-purple';
+    if (c1 === '변동지출') return 'c-blue';
+    if (c1 === '수입') return 'c-green';
+    return 'c-gray';
+  }
+  function lgSortKey(t) {
+    return String((t && t.d) || '') + ' ' + String((t && t.t) || '');
+  }
+  /* 가계부 앱(gagebu) 계산 방식과 동일: 지출 합계 - 취소 합계 = 순지출, 고정/변동지출은 c1 기준(취소 차감) */
+  function lgMonthData(ym) {
+    var lg = state.ledger || { tx: [], fixed: [], budget: [], lists: {} };
+    var tx = lg.tx || [], fixed = lg.fixed || [];
+    var month = tx.filter(function (t) { return String((t && t.d) || '').slice(0, 7) === ym; });
+    var exp = 0, can = 0, inc = 0;
+    month.forEach(function (t) {
+      var g = String(t.g || '').trim(), a = lgNum(t.a);
+      if (g === '지출') exp += a;
+      else if (g === '취소') can += a;
+      else if (g === '수입') inc += a;
+    });
+    var net = exp - can;
+    var fSum = 0, vSum = 0;
+    month.forEach(function (t) {
+      var g = String(t.g || '').trim(), c1 = String(t.c1 || '').trim(), a = lgNum(t.a);
+      if (g !== '지출' && g !== '취소') return;
+      var v = g === '취소' ? -a : a;
+      if (c1 === '고정지출') fSum += v;
+      else if (c1 === '변동지출') vSum += v;
+    });
+    var misc = net - fSum - vSum;
+    var methodMap = {}, methodOrder = [];
+    month.forEach(function (t) {
+      var g = String(t.g || '').trim();
+      if (g !== '지출' && g !== '취소') return;
+      var k = String(t.p || '').trim() || '미지정';
+      if (methodMap[k] === undefined) { methodMap[k] = 0; methodOrder.push(k); }
+      methodMap[k] += (g === '취소' ? -lgNum(t.a) : lgNum(t.a));
+    });
+    var methods = methodOrder.map(function (k) { return { k: k, v: methodMap[k] }; })
+      .filter(function (r) { return Math.abs(r.v) >= 1; })
+      .sort(function (a, b) { return Math.abs(b.v) - Math.abs(a.v); });
+    var recent = tx.slice().sort(function (a, b) {
+      var ka = lgSortKey(a), kb = lgSortKey(b);
+      return ka < kb ? 1 : (ka > kb ? -1 : 0);
+    });
+    return { tx: tx, month: month, fixed: fixed, exp: exp, can: can, inc: inc, net: net, fSum: fSum, vSum: vSum, misc: misc, methods: methods, recent: recent };
+  }
+  function lgFixedPaid(month, f) {
+    var name = String((f && f.name) || '').trim(), amt = lgNum(f && f.amount);
+    if (!name) return false;
+    for (var i = 0; i < month.length; i++) {
+      var t = month[i];
+      if (t && String(t.g || '').trim() === '지출' && String(t.u || '').trim() === name && lgNum(t.a) === amt) return true;
+    }
+    return false;
+  }
+  function renderLedgerLive() {
+    var ym = ledgerYm();
+    var md = lgMonthData(ym);
+    var ymLabel = ym.replace('-', '.');
+    var at = String(state.ledgerAt || '');
+    var atm = at.match(/(\d{2}):(\d{2})/);
+    var atHM = atm ? atm[0] : '';
     var h = '';
-    if (d.budget) h += renderBudget(d.budget, ctx.date);
-    if (ctx.checks.ledger.length) h += renderHero(d, ctx.date, ctx.checks.ledger, '가계부 체크리스트');
-    h += renderScheduleCard(cls.ledgerSched, '🗓️ 결제·청구·마감 일정', undefined, '오늘은 해당 항목이 없어요');
-    h += renderNotificationsCard(cls.ledgerNotif, '🔔 금융 알림 요약', '오늘은 해당 항목이 없어요');
+    if (state.ledgerFromCache) h += '<div class="cache-banner">실시간 연결이 안 돼 저장된 가계부를 보여드려요 · ↻ 새로고침</div>';
+
+    /* ① 이번 달 요약 */
+    h += '<section class="card lg-sum">';
+    if (at) h += '<div class="card-aside num">' + esc(ymLabel) + (atHM ? ' · ' + esc(atHM) + ' 기준' : '') + '</div>';
+    h += '<div class="lg-sum-h"><div class="grow">'
+      + '<div class="lg-k">' + esc(ymLabel) + ' 이번 달 총 지출</div>'
+      + '<div class="lg-total num">' + won(md.net) + '<small>원</small></div>'
+      + (md.can > 0 ? '<div class="lg-sub num">지출 ' + won(md.exp) + '원 · 취소 -' + won(md.can) + '원 반영</div>' : '')
+      + '</div>'
+      + '<a class="lg-open" href="' + GAGEBU_URL + '" target="_blank" rel="noopener">가계부 앱 열기 ↗</a>'
+      + '</div>';
+    h += '<div class="lg-grid">';
+    h += '<div><span>고정지출</span><b class="num">' + won(md.fSum) + '원</b></div>';
+    h += '<div><span>변동지출</span><b class="num">' + won(md.vSum) + '원</b></div>';
+    if (Math.abs(md.misc) >= 1) h += '<div><span>미분류</span><b class="num">' + won(md.misc) + '원</b></div>';
+    if (md.inc > 0) h += '<div><span>수입</span><b class="num lg-in">+' + won(md.inc) + '원</b></div>';
+    h += '</div>';
+    if (md.methods.length) {
+      h += '<div class="lg-methods"><div class="lg-sec-t">결제수단별</div><div class="lg-chips">';
+      md.methods.slice(0, 5).forEach(function (r) {
+        h += '<span class="chip">' + esc(r.k) + '<b class="num">' + won(r.v) + '원</b></span>';
+      });
+      if (md.methods.length > 5) h += '<span class="chip">외 ' + (md.methods.length - 5) + '개</span>';
+      h += '</div></div>';
+    }
+    h += '</section>';
+
+    /* ② 최근 거래 내역 (최신순 최대 15건, 보기 전용) */
+    var recent = md.recent.slice(0, 15);
+    h += '<section class="card">'
+      + '<div class="card-h"><h2>🧾 최근 거래 내역</h2><span class="card-sub">전체 ' + md.tx.length + '건</span></div>';
+    if (!recent.length) {
+      h += emptyMsg('거래 내역이 없어요');
+    } else {
+      h += '<div class="lg-list">';
+      recent.forEach(function (t) {
+        var g = String(t.g || '지출').trim();
+        var dstr = String(t.d || '').slice(5).replace('-', '.');
+        var amtCls = g === '수입' ? 'in' : (g === '취소' ? 'zero' : (g === '이체' ? 'in' : 'out'));
+        var sign = g === '수입' ? '+' : (g === '취소' ? '-' : (g === '이체' ? '' : '-'));
+        h += '<div class="lg-tx">'
+          + '<div class="lg-tx-d num">' + esc(dstr) + '<small>' + esc(t.t || '') + '</small></div>'
+          + '<div class="grow">'
+          + '<div class="lg-tx-u">' + esc(t.u || '(사용처 없음)') + '</div>'
+          + '<div class="lg-tx-meta">'
+          + (g !== '지출' && g !== '이체' ? '<span class="chip ' + (g === '수입' ? 'c-green' : 'c-gray') + '">' + esc(g) + '</span>' : '')
+          + '<span class="chip ' + lgCatCls(t) + '">' + esc(lgCatText(t)) + '</span>'
+          + (t.p ? '<span>' + esc(t.p) + '</span>' : '')
+          + '</div></div>'
+          + '<div class="lg-tx-a num ' + amtCls + '">' + sign + won(Math.abs(lgNum(t.a))) + '원</div>'
+          + '</div>';
+      });
+      h += '</div>';
+      if (md.tx.length > recent.length) h += '<div class="lg-note">최근 ' + recent.length + '건만 표시 · 나머지는 가계부 앱에서</div>';
+    }
+    h += '<a class="lg-more" href="' + GAGEBU_URL + '" target="_blank" rel="noopener">전체 내역·수정 → 가계부 앱</a>';
+    h += '</section>';
+
+    /* ③ 매월 고정비 (가계부_고정비) */
+    h += '<section class="card">'
+      + '<div class="card-h"><h2>📌 매월 고정비</h2><span class="card-sub">' + md.fixed.length + '건</span></div>';
+    if (!md.fixed.length) {
+      h += emptyMsg('등록된 고정비가 없어요');
+    } else {
+      var fxSum = 0, paidN = 0;
+      md.fixed.forEach(function (f) {
+        fxSum += lgNum(f && f.amount);
+        if (lgFixedPaid(md.month, f)) paidN++;
+      });
+      h += '<div class="lg-fx-total"><span>월 고정비 합계</span><b class="num">' + won(fxSum) + '원</b></div>';
+      md.fixed.forEach(function (f) {
+        if (!f) return;
+        var meta = [];
+        if (f.acct) meta.push(String(f.acct));
+        if (f.kind && String(f.kind).trim() !== String(f.name || '').trim()) meta.push(String(f.kind));
+        var paid = lgFixedPaid(md.month, f);
+        h += '<div class="lg-fx">'
+          + '<span class="lg-fx-day num">' + esc(f.day ? (String(f.day).replace(/일$/, '') + '일') : '-') + '</span>'
+          + '<div class="grow"><div class="lg-fx-name">' + esc(f.name || '') + (paid ? '<span class="lg-fx-ok">✓ 반영</span>' : '') + '</div>'
+          + (meta.length ? '<div class="lg-fx-meta">' + esc(meta.join(' · ')) + '</div>' : '')
+          + '</div>'
+          + '<div class="lg-fx-amt num">' + won(lgNum(f.amount)) + '원</div>'
+          + '</div>';
+      });
+      h += '<div class="lg-note">이번 달 거래내역과 이름·금액이 같은 항목 ' + paidN + '/' + md.fixed.length + '건 · 실제 출금 내역은 가계부 앱에서 확인하세요.</div>';
+    }
+    h += '</section>';
+    return h;
+  }
+  function renderLedgerTab(ctx) {
+    var d = ctx.d || {}, cls = ctx.cls || { ledgerSched: [], ledgerNotif: [] };
+    var checks = (ctx.checks && ctx.checks.ledger) || [];
+    var hasLegacy = !!(d.budget || checks.length || cls.ledgerSched.length || cls.ledgerNotif.length);
+    var h = '';
+    if (state.ledger) {
+      h += renderLedgerLive();
+    } else if (state.ledgerError) {
+      h += '<section class="card state"><div class="big">💳</div>가계부를 불러오지 못했어요.<br><span class="small muted">' + esc(state.ledgerError) + '</span><br><button id="btnLedgerRetry">다시 불러오기</button></section>';
+    } else {
+      h += '<section class="card state"><div class="big">💳</div>가계부를 불러오는 중…</section>';
+    }
+    if (hasLegacy) {
+      if (d.budget) h += renderBudget(d.budget, ctx.date);
+      if (checks.length) h += renderHero(d, ctx.date, checks, '가계부 체크리스트');
+      h += renderScheduleCard(cls.ledgerSched, '🗓️ 결제·청구·마감 일정', undefined, '오늘은 해당 항목이 없어요');
+      h += renderNotificationsCard(cls.ledgerNotif, '🔔 금융 알림 요약', '오늘은 해당 항목이 없어요');
+    }
     return h;
   }
 
@@ -2449,9 +2734,11 @@
     state.idx = state.dates.indexOf(state.selected);
     updateBar(); render(); window.scrollTo(0, 0);
   });
-  $btnRefresh.addEventListener('click', function () { load(true); });
+  $btnRefresh.addEventListener('click', function () { load(true); loadLedger(true); });
   if ($app) {
     $app.addEventListener('click', function (e) {
+      var lr = e.target && e.target.closest ? e.target.closest('#btnLedgerRetry') : null;
+      if (lr) { loadLedger(true); return; }
       var card = e.target && e.target.closest ? e.target.closest('.gy-card') : null;
       if (card) openGyModal(card.getAttribute('data-gy'));
     });
@@ -2608,7 +2895,12 @@
       applyResponse({ now: cached.now || '', items: cached.items }, true);
     }
   } catch (e) {}
+  try {
+    var lc = JSON.parse(localStorage.getItem(LEDGER_CACHE_KEY) || 'null');
+    if (lc && lc.data && applyLedger(lc.data, true, lc.at || '')) state.ledgerReqAt = Number(lc.t) || 0;
+  } catch (e) {}
   load(false);
+  loadLedger(false);
 })();
 </script>
 </body>
